@@ -1,13 +1,13 @@
 
 // ==================== Configuration ====================
 
-const BOT_TOKEN = "TELEGRAM_BOT_TOKEN_HERE";
-const RUBIKA_BOT_TOKEN = "RUBIKA_BOT_TOKEN_HERE";
+const BOT_TOKEN = "9096614238:AAE5eGKfJcUHNIo0lqygSmTIRos_2nnAzeA";
+const RUBIKA_BOT_TOKEN = "DEBCJF0QGPIJMPYTPPUVCBOUKDCRSVJGIRCQDTZAWYTCHTCPLRUNCHJSAOHECNEJ";
 const BOT_WEBHOOK = "/endpoint";
 
 // Telegram Sender → Rubika Recipient
 const USER_MAPPING = {
-  "tg_user_id": "rubika_chat_id",
+  "685931406": "b0IK2Yj0ZUz0df819a82c28af6fa357a",
 };
 
 // ==================== Event Listener ====================
@@ -282,25 +282,35 @@ async function handleAudioTransfer(
 // ==================== Rubika API ====================
 
 async function rubikaApi(method, payload) {
-  const response = await fetch(
-    `https://botapi.rubika.ir/v3/${RUBIKA_BOT_TOKEN}/${method}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }
-  );
+  const url = `https://botapi.rubika.ir/v3/${RUBIKA_BOT_TOKEN}/${method}`;
 
-  const result = await response.json();
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  });
 
-  if (!response.ok || result.status !== 'OK') {
-    throw new Error(
-      result.status_det || result.status || 'Rubika API error'
-    );
+  const raw = await response.text();
+
+  console.log("Rubika HTTP:", response.status);
+  console.log("Rubika response:", raw);
+
+  let result;
+  try {
+    result = JSON.parse(raw);
+  } catch {
+    throw new Error(`Invalid Rubika response: ${raw}`);
   }
 
-  return result;
+  if (!response.ok || result.status !== "OK") {
+    throw new Error(`Rubika API error: ${raw}`);
+  }
+
+  return result.data;
 }
+
 
 // ==================== Rubika File Upload ====================
 
