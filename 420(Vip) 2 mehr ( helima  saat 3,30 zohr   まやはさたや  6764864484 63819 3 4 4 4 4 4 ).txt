@@ -1,19 +1,4 @@
 
-// ==================== Configuration ====================
-
-const BOT_TOKEN = "9096614238:AAE5eGKfJcUHNIo0lqygSmTIRos_2nnAzeA";
-const RUBIKA_BOT_TOKEN = "DEBCJF0QGPIJMPYTPPUVCBOUKDCRSVJGIRCQDTZAWYTCHTCPLRUNCHJSAOHECNEJ";
-const BOT_WEBHOOK = "/endpoint";
-
-// Telegram Sender → Rubika Recipient
-const USER_MAPPING = {
-  "685931406": "b0IK2Yj0ZUz0df819a82c28af6fa357a",
-};
-
-// ==================== Event Listener ====================
-
-addEventListener('fetch', event => {
-  event.respondWith(handleRequest(event.request));
 });
 
 async function handleRequest(request) {
